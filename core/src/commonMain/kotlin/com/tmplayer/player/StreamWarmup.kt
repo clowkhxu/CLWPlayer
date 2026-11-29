@@ -97,10 +97,10 @@ object StreamWarmup {
     private const val START_LOOKUP_MS = 1_500L
 
     /** A file warmed this recently is not warmed again. */
-    private const val FRESH_MS = 10 * 60_000L
+    private const val FRESH_MS = 20 * 60_000L
 
     /** At most this many warm-ups at once: the newest ones, as the focus moves. */
-    private const val AT_ONCE = 2
+    private const val AT_ONCE = 1
 
     private val lock = Mutex()
     private val claimed = HashSet<Int>()
