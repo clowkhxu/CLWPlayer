@@ -505,10 +505,12 @@ final class MpvEngine: NSObject, VideoEngine {
             // The output's own size, read now: the layer may have changed since mpv read it.
             let output = CGSize(width: Double(property("osd-width") ?? "") ?? 0, height: Double(property("osd-height") ?? "") ?? 0)
             log("video output \(Int(output.width))x\(Int(output.height))")
-            DispatchQueue.main.async { [weak self] in
-                guard let self else { return }
-                self.drawnSize = output
-                self.followSize()
+            if output.width > 1, output.height > 1 {
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    self.drawnSize = output
+                    self.followSize()
+                }
             }
         case MPV_EVENT_PLAYBACK_RESTART:
             log("playing, hwdec \(property("hwdec-current") ?? "none")")
